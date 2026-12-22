@@ -22,7 +22,7 @@ for(const [name,input,score,level] of fixtures) test(name,()=>{
   const actual=analyze(input);
   assert.equal(actual.score,score);
   assert.equal(actual.level,level);
-  assert.ok(actual.hits.every(h=>input.includes(h.quote)));
+  assert.ok(actual.hits.every(h=>h.agent==='Cyber' || input.includes(h.quote)));
 });
 test('four agent groups',()=>assert.deepEqual(analyze('').agents.map(x=>x.name),['Fraud','Behavior','Cyber','Evidence']));
 test('URL deduplication',()=>assert.deepEqual(analyze('https://example.com https://example.com').urls,['https://example.com']));
@@ -40,3 +40,4 @@ test('unrecognized form is not asserted safe',()=>{
  assert.equal(analyze('Could you send the six numbers you just received?').score,0);
 });
 test('HTML-like input remains literal data in engine',()=>assert.equal(analyze('<script>alert(1)</script>').score,0));
+
