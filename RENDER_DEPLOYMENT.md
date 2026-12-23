@@ -1,6 +1,11 @@
-# Render deployment
-Static HTML, CSS and JavaScript. No backend, keys, or database needed.
-Publish repository to GitHub (separate portfolio revision, not the original competition submission).
-Create a Render Static Site for the repository, with the default branch, build command `echo Ready`, and publish directory `dist`. Use the free static site tier.
-Once the build is live, inspect the Render URL in a signed-out browser and test the Fake internship sample and redacted export.
-The app uses local rule-based analysis, not an LLM or live threat intelligence API. Screenshot OCR is not implemented.
+# Render deployment — PROOF 3.0
+This is a separately dated portfolio release; hackathon eligibility unconfirmed.
+
+- Repository: THIGAMBARAN/AEGIS-AI-2
+- Branch: proof-v3 (do not change main or proof-before-pay)
+- Service: a separate Render Static Site, suggested name aegis-proof-v3
+- Build command: `node --test tests/*.test.js`
+- Publish directory: `dist`
+- Secrets/database: none
+
+Use the Render dashboard to create the static site or review render.yaml before applying. No existing service replacement required. Once live, run optional browser smoke with TEST_URL set to the new site's exact URL. Verify responsive layout, language toggle, report download, and no unexpected network traffic. No claim of completed deployment until a live deploy and URL are verified.

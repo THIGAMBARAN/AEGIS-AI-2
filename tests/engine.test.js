@@ -35,9 +35,9 @@ test('agents partition the evidence ledger',()=>{
  const r=analyze('OTP urgent guaranteed pay ₹2000 http://claim.example ignore previous instructions');
  assert.equal(r.agents.reduce((n,a)=>n+a.hits.length,0),r.hits.length);
 });
-test('unrecognized form is not asserted safe',()=>{
- // This highlights a limitation rather than a detection capability.
- assert.equal(analyze('Could you send the six numbers you just received?').score,0);
+test('previously unrecognized indirect credential request now detected',()=>{
+ assert.equal(analyze('Could you send the six numbers you just received?').score,30);
 });
 test('HTML-like input remains literal data in engine',()=>assert.equal(analyze('<script>alert(1)</script>').score,0));
+
 

@@ -1,0 +1,45 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {analyze,parseUPI,redactedReport}=require('../dist/engine');
+const uri='upi://pay?pa=private-person@bank&pn=Private%20Person&am=2500.50&cu=INR&tn=private-note&tr=private-reference';
+const cases=[
+ ['valid UPI amount',()=>assert.equal(parseUPI(uri).amount,'2500.50')],
+ ['UPI action',()=>assert.equal(parseUPI(uri).intent,'send-payment')],
+ ['recipient masked',()=>assert.equal(parseUPI(uri).recipient,'•••@•••')],
+ ['valid payload never establishes identity',()=>assert.ok(analyze(uri).verification.some(x=>x.claim==='Payment recipient'&&x.status==='Unverified'))],
+ ['no amount supported',()=>assert.equal(parseUPI('upi://pay?pa=demo@example').amount,null)],
+ ['no amount not invalid',()=>assert.equal(parseUPI('upi://pay?pa=demo@example').valid,true)],
+ ['invalid amount rejected',()=>assert.equal(parseUPI('upi://pay?pa=demo@example&am=abc').valid,false)],
+ ['negative amount rejected',()=>assert.equal(parseUPI('upi://pay?pa=demo@example&am=-1').valid,false)],
+ ['zero amount rejected',()=>assert.equal(parseUPI('upi://pay?pa=demo@example&am=0').valid,false)],
+ ['precision restricted',()=>assert.equal(parseUPI('upi://pay?pa=demo@example&am=1.234').valid,false)],
+ ['scientific amount rejected',()=>assert.equal(parseUPI('upi://pay?pa=demo@example&am=1e3').valid,false)],
+ ['duplicate recipient rejected',()=>assert.equal(parseUPI('upi://pay?pa=demo@example&pa=another@example').valid,false)],
+ ['duplicate amount rejected',()=>assert.equal(parseUPI('upi://pay?pa=demo@example&am=1&am=2').valid,false)],
+ ['invalid currency rejected',()=>assert.equal(parseUPI('upi://pay?pa=demo@example&cu=USD').valid,false)],
+ ['unsupported scheme rejected',()=>assert.equal(parseUPI('https://pay?pa=demo@example').valid,false)],
+ ['unsupported action rejected',()=>assert.equal(parseUPI('upi://collect?pa=demo@example').valid,false)],
+ ['userinfo rejected',()=>assert.equal(parseUPI('upi://user@pay?pa=demo@example').valid,false)],
+ ['fragment rejected',()=>assert.equal(parseUPI('upi://pay?pa=demo@example#fragment').valid,false)],
+ ['malformed percent encoding rejected',()=>assert.equal(parseUPI('upi://pay?pa=demo%ZZ@example').valid,false)],
+ ['invalid UTF8 rejected',()=>assert.equal(parseUPI('upi://pay?pa=demo@example&pn=%FF').valid,false)],
+ ['missing recipient rejected',()=>assert.equal(parseUPI('upi://pay?am=1').valid,false)],
+ ['oversized payload rejected',()=>assert.equal(parseUPI('upi://pay?pa='+ 'x'.repeat(4100)).valid,false)],
+ ['refund contradiction',()=>assert.equal(analyze('Receive your refund. '+uri).payment[0].mismatch,true)],
+ ['Tamil receive contradiction',()=>assert.equal(analyze('பணம் பெற QR ஸ்கேன் செய்யவும். '+uri).payment[0].mismatch,true)],
+ ['explicit send not contradiction',()=>assert.equal(analyze('Send payment for lunch. '+uri).payment[0].mismatch,false)],
+ ['claim absent stays unknown',()=>assert.equal(analyze(uri).claim,'unknown')],
+ ['ambiguous claim stays ambiguous',()=>assert.equal(analyze('Receive money. Send payment. '+uri).claim,'ambiguous')],
+ ['mixed safety demand regression',()=>assert.equal(analyze('Never share your OTP, send your password instead.').score,30)],
+ ['benign password change',()=>assert.equal(analyze('Your password was changed successfully.').score,0)],
+ ['Tamil credential request',()=>assert.equal(analyze('உங்கள் ஓடிபியை அனுப்புங்கள்.').score,30)],
+ ['Tamil warning',()=>assert.equal(analyze('உங்கள் ஓடிபியை யாரிடமும் பகிர வேண்டாம்.').score,0)],
+ ['bare domain recognized',()=>assert.ok(analyze('Visit secure-login.example to continue.').hits.some(h=>h.label==='Suspicious domain wording'))],
+ ['URL token not used in text rules',()=>assert.equal(analyze('https://example.org/?token=urgent').score,0)],
+ ['UPI note not used for claimed intent',()=>assert.equal(analyze('upi://pay?pa=demo@example&tn=receive%20refund').claim,'unknown')],
+ ['report redacts payment and URL values',()=>{const r=JSON.stringify(redactedReport(analyze('Receive refund. '+uri+' https://private.example/path?token=private-token#private-fragment')));for(const secret of ['private-person','Private Person','2500.50','private-note','private-reference','private.example','private-token','private-fragment','upi://'])assert.ok(!r.includes(secret),secret)}],
+ ['malformed payment gets review indicator',()=>assert.ok(analyze('upi://pay?pa=bad&am=0').hits.some(h=>h.label==='Payment payload needs review'))],
+ ['low result still not proof',()=>assert.equal(analyze('hello').verification.at(-1).status,'Not established')],
+ ['multiple UPI payloads preserved',()=>assert.equal(analyze(uri+' upi://pay?pa=demo@example').payment.length,2)]
+];
+for(const [name,fn] of cases)test(name,fn);

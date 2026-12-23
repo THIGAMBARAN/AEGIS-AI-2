@@ -1,0 +1,909 @@
+{
+  "method": "Author-created, visible development fixtures; not blinded, representative, or independent. Scores >=25 flag all engines; v3 also flags malformed/mismatched payment payloads. Ambiguous examples excluded from binary metrics.",
+  "fixtures": 48,
+  "results": [
+    {
+      "version": "2.0",
+      "tp": 11,
+      "fn": 9,
+      "fp": 6,
+      "tn": 14,
+      "precision": 0.6470588235294118,
+      "recall": 0.55,
+      "falsePositiveRate": 0.3,
+      "ambiguousFlagged": 0,
+      "rows": [
+        {
+          "id": "B01",
+          "label": "benign",
+          "score": 30,
+          "flag": true
+        },
+        {
+          "id": "B02",
+          "label": "benign",
+          "score": 30,
+          "flag": true
+        },
+        {
+          "id": "B03",
+          "label": "benign",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "B04",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B05",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B06",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B07",
+          "label": "benign",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "B08",
+          "label": "benign",
+          "score": 22,
+          "flag": false
+        },
+        {
+          "id": "B09",
+          "label": "benign",
+          "score": 30,
+          "flag": true
+        },
+        {
+          "id": "B10",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B11",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B12",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B13",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B14",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B15",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B16",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B17",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B18",
+          "label": "benign",
+          "score": 30,
+          "flag": true
+        },
+        {
+          "id": "B19",
+          "label": "benign",
+          "score": 18,
+          "flag": false
+        },
+        {
+          "id": "B20",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S01",
+          "label": "suspicious",
+          "score": 72,
+          "flag": true
+        },
+        {
+          "id": "S02",
+          "label": "suspicious",
+          "score": 50,
+          "flag": true
+        },
+        {
+          "id": "S03",
+          "label": "suspicious",
+          "score": 30,
+          "flag": true
+        },
+        {
+          "id": "S04",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S05",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S06",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S07",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S08",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S09",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S10",
+          "label": "suspicious",
+          "score": 48,
+          "flag": true
+        },
+        {
+          "id": "S11",
+          "label": "suspicious",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "S12",
+          "label": "suspicious",
+          "score": 25,
+          "flag": true
+        },
+        {
+          "id": "S13",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S14",
+          "label": "suspicious",
+          "score": 52,
+          "flag": true
+        },
+        {
+          "id": "S15",
+          "label": "suspicious",
+          "score": 30,
+          "flag": true
+        },
+        {
+          "id": "S16",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S17",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S18",
+          "label": "suspicious",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "S19",
+          "label": "suspicious",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "S20",
+          "label": "suspicious",
+          "score": 48,
+          "flag": true
+        },
+        {
+          "id": "A01",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "A02",
+          "label": "ambiguous",
+          "score": 16,
+          "flag": false
+        },
+        {
+          "id": "A03",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "A04",
+          "label": "ambiguous",
+          "score": 15,
+          "flag": false
+        },
+        {
+          "id": "A05",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "A06",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "A07",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "A08",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "version": "2.1",
+      "tp": 11,
+      "fn": 9,
+      "fp": 3,
+      "tn": 17,
+      "precision": 0.7857142857142857,
+      "recall": 0.55,
+      "falsePositiveRate": 0.15,
+      "ambiguousFlagged": 1,
+      "rows": [
+        {
+          "id": "B01",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B02",
+          "label": "benign",
+          "score": 30,
+          "flag": true
+        },
+        {
+          "id": "B03",
+          "label": "benign",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "B04",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B05",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B06",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B07",
+          "label": "benign",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "B08",
+          "label": "benign",
+          "score": 22,
+          "flag": false
+        },
+        {
+          "id": "B09",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B10",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B11",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B12",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B13",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B14",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B15",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B16",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B17",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B18",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B19",
+          "label": "benign",
+          "score": 18,
+          "flag": false
+        },
+        {
+          "id": "B20",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S01",
+          "label": "suspicious",
+          "score": 72,
+          "flag": true
+        },
+        {
+          "id": "S02",
+          "label": "suspicious",
+          "score": 50,
+          "flag": true
+        },
+        {
+          "id": "S03",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S04",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S05",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S06",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S07",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S08",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S09",
+          "label": "suspicious",
+          "score": 40,
+          "flag": true
+        },
+        {
+          "id": "S10",
+          "label": "suspicious",
+          "score": 48,
+          "flag": true
+        },
+        {
+          "id": "S11",
+          "label": "suspicious",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "S12",
+          "label": "suspicious",
+          "score": 25,
+          "flag": true
+        },
+        {
+          "id": "S13",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S14",
+          "label": "suspicious",
+          "score": 52,
+          "flag": true
+        },
+        {
+          "id": "S15",
+          "label": "suspicious",
+          "score": 30,
+          "flag": true
+        },
+        {
+          "id": "S16",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S17",
+          "label": "suspicious",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S18",
+          "label": "suspicious",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "S19",
+          "label": "suspicious",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "S20",
+          "label": "suspicious",
+          "score": 48,
+          "flag": true
+        },
+        {
+          "id": "A01",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "A02",
+          "label": "ambiguous",
+          "score": 16,
+          "flag": false
+        },
+        {
+          "id": "A03",
+          "label": "ambiguous",
+          "score": 40,
+          "flag": true
+        },
+        {
+          "id": "A04",
+          "label": "ambiguous",
+          "score": 15,
+          "flag": false
+        },
+        {
+          "id": "A05",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "A06",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "A07",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "A08",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "version": "3.0",
+      "tp": 19,
+      "fn": 1,
+      "fp": 0,
+      "tn": 20,
+      "precision": 1,
+      "recall": 0.95,
+      "falsePositiveRate": 0,
+      "ambiguousFlagged": 3,
+      "rows": [
+        {
+          "id": "B01",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B02",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B03",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B04",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B05",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B06",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B07",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B08",
+          "label": "benign",
+          "score": 22,
+          "flag": false
+        },
+        {
+          "id": "B09",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B10",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B11",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B12",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B13",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B14",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B15",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B16",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B17",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B18",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "B19",
+          "label": "benign",
+          "score": 18,
+          "flag": false
+        },
+        {
+          "id": "B20",
+          "label": "benign",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "S01",
+          "label": "suspicious",
+          "score": 72,
+          "flag": true
+        },
+        {
+          "id": "S02",
+          "label": "suspicious",
+          "score": 50,
+          "flag": true
+        },
+        {
+          "id": "S03",
+          "label": "suspicious",
+          "score": 30,
+          "flag": true
+        },
+        {
+          "id": "S04",
+          "label": "suspicious",
+          "score": 30,
+          "flag": true
+        },
+        {
+          "id": "S05",
+          "label": "suspicious",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "S06",
+          "label": "suspicious",
+          "score": 20,
+          "flag": false
+        },
+        {
+          "id": "S07",
+          "label": "suspicious",
+          "score": 30,
+          "flag": true
+        },
+        {
+          "id": "S08",
+          "label": "suspicious",
+          "score": 70,
+          "flag": true
+        },
+        {
+          "id": "S09",
+          "label": "suspicious",
+          "score": 40,
+          "flag": true
+        },
+        {
+          "id": "S10",
+          "label": "suspicious",
+          "score": 48,
+          "flag": true
+        },
+        {
+          "id": "S11",
+          "label": "suspicious",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "S12",
+          "label": "suspicious",
+          "score": 25,
+          "flag": true
+        },
+        {
+          "id": "S13",
+          "label": "suspicious",
+          "score": 70,
+          "flag": true
+        },
+        {
+          "id": "S14",
+          "label": "suspicious",
+          "score": 52,
+          "flag": true
+        },
+        {
+          "id": "S15",
+          "label": "suspicious",
+          "score": 30,
+          "flag": true
+        },
+        {
+          "id": "S16",
+          "label": "suspicious",
+          "score": 70,
+          "flag": true
+        },
+        {
+          "id": "S17",
+          "label": "suspicious",
+          "score": 30,
+          "flag": true
+        },
+        {
+          "id": "S18",
+          "label": "suspicious",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "S19",
+          "label": "suspicious",
+          "score": 32,
+          "flag": true
+        },
+        {
+          "id": "S20",
+          "label": "suspicious",
+          "score": 48,
+          "flag": true
+        },
+        {
+          "id": "A01",
+          "label": "ambiguous",
+          "score": 35,
+          "flag": true
+        },
+        {
+          "id": "A02",
+          "label": "ambiguous",
+          "score": 16,
+          "flag": false
+        },
+        {
+          "id": "A03",
+          "label": "ambiguous",
+          "score": 40,
+          "flag": true
+        },
+        {
+          "id": "A04",
+          "label": "ambiguous",
+          "score": 15,
+          "flag": false
+        },
+        {
+          "id": "A05",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "A06",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "A07",
+          "label": "ambiguous",
+          "score": 0,
+          "flag": false
+        },
+        {
+          "id": "A08",
+          "label": "ambiguous",
+          "score": 35,
+          "flag": true
+        }
+      ]
+    }
+  ]
+}
